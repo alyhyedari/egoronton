@@ -15,7 +15,7 @@ function fixture(){
  class Element{constructor(){this.classList={add(){},remove(){},toggle(){}};this.dataset={};this.style={setProperty(){}};}set id(v){nodes.set(v,this);}set innerHTML(v){for(const [,id] of v.matchAll(/id="([^"]+)"/g))nodes.set(id,new Element());}append(){}addEventListener(){}setAttribute(){}setPointerCapture(){}focus(){} }
  globalThis.document={createElement:()=>new Element(),getElementById:id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);},body:new Element(),addEventListener(){}};globalThis.window={addEventListener(){}};
  class Entity extends pc.Entity{addComponent(type,options){if(type==='light'){this.light={...options};return;}return super.addComponent(type,options);}}
- const app={root:new pc.Entity()},camera=new pc.Entity(),player=new pc.Entity();app.root.addChild(camera);app.root.addChild(player);camera.camera={fov:68};
+ const app={root:new pc.Entity()},camera=new pc.Entity(),player=new pc.Entity();app.root._enabledInHierarchy=true;app.root.addChild(camera);app.root.addChild(player);camera.camera={fov:68};
  const shape=(type,x,y,z,sx,sy,sz,m,parent=app.root)=>{const e=new pc.Entity();e.render={material:m};e.setLocalPosition(x,y,z);e.setLocalScale(sx,sy,sz);parent.addChild(e);return e;};
  const store={state:normalizeSave(),patch(p){this.state=normalizeSave({...this.state,...p});}};
  return {pc:{...pc,Entity},app,camera,player,shape,mat:x=>x,store,restore:()=>{globalThis.document=previous;globalThis.window=previousWindow;}};
